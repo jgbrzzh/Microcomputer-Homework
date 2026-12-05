@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微机原理与接口技术 · 作业与期末讲义</title>
+$for(css)$
+  <link rel="stylesheet" href="$css$">
+$endfor$
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="course">微机原理与接口技术</p>
+      <h1>作业与期末讲义</h1>
+      <p class="scope">58 道勾选作业 · 51 单片机基础 · 两道画图作业</p>
+      <nav aria-label="快速入口">
+        <a href="#start">题目目录</a>
+        <a href="#mcu-basics">单片机基础</a>
+        <a href="#mcu-minimum">最小系统</a>
+        <a href="#mcu-memory">存储结构</a>
+      </nav>
+    </div>
+  </header>
+  <main id="handout" class="wrap">
+$body$
+  </main>
+  <footer class="wrap"><a href="#start">返回题目目录 ↑</a></footer>
+  <script>
+    window.addEventListener("beforeprint", () => {
+      for (const answer of document.querySelectorAll("details:not([open])")) {
+        answer.dataset.openedForPrint = "true";
+        answer.open = true;
+      }
+    });
+    window.addEventListener("afterprint", () => {
+      for (const answer of document.querySelectorAll("[data-opened-for-print]")) {
+        answer.open = false;
+        delete answer.dataset.openedForPrint;
+      }
+    });
+  </script>
+</body>
+</html>
