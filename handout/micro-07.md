@@ -240,20 +240,20 @@ OUT DX,AL             ; PC7=1
 <details class="answer">
 <summary>展开解答</summary>
 
-（1）先固定 I/O/M＝1 来分析端口访问。图中使用 A15 区分两片，A14～A2 未译码。A15＝1 选 8253，A15＝0 选 8255。可各选一组代表地址，8253 为 8000H～8003H，8255 为 0000H～0003H。前者还可用 8004H～8007H 等镜像端口，后者同理。图中省略了读写线，完整接线应由 /IOR、/IOW 限定读写，避免 8255 的反相片选在存储器周期产生误操作。
+（1）在 8088 的 I/O 周期，I/O/M＝1，与门输出等于 A15。8253 的 /CS 直接接与门输出，8255 的 /CS 接反相输出；两者都是低有效。因此 **A15＝0 选 8253（0000H～0003H），A15＝1 选 8255（8000H～8003H）**。A1、A0 决定片内端口，A14～A2 未译码，所以这些只是代表地址：例如 0004H～0007H、8004H～8007H 分别是两片的镜像地址。图中省略了读写线，完整接线应用 /IOR、/IOW 限定读写。
 
 （2）CLK1=1MHz，目标100Hz，N=10000D=2710H。计数器1方式3、先低后高、二进制，控制字76H。8255的PA输出、PB与PC输入，方式0，控制字8BH。
 
 ```asm
-MOV DX,8003H
+MOV DX,0003H
 MOV AL,76H
 OUT DX,AL
-MOV DX,8001H
+MOV DX,0001H
 MOV AL,10H
 OUT DX,AL
 MOV AL,27H
 OUT DX,AL
-MOV DX,0003H
+MOV DX,8003H
 MOV AL,8BH
 OUT DX,AL
 ```
@@ -267,11 +267,11 @@ PUSH BX
 PUSH CX
 PUSH DX
 IO_WAIT:
-    MOV DX,0002H
+    MOV DX,8002H
     IN AL,DX
     TEST AL,01H
     JZ IO_WAIT
-    MOV DX,0001H
+    MOV DX,8001H
     IN AL,DX
     NOT AL
     OR AL,AL
@@ -288,7 +288,7 @@ IO_FIND:
     JMP IO_FIND
 IO_FOUND:
     MOV AL,CL
-    MOV DX,0000H
+    MOV DX,8000H
     OUT DX,AL
 POP DX
 POP CX
@@ -300,6 +300,6 @@ IO_CONTROL ENDP
 
 此题按PC0高电平条件取样，不是保证每次只在100Hz上升沿取一次。若需要每周期单次采样，还应先等待PC0变低，再等待变高。
 
-![图7-51端口 100Hz方波及I/O子程序接线参考图](assets/c7d05-solution.png)
+![图7-51端口 100Hz方波及I/O子程序接线参考图](assets/c7d05-solution.svg)
 
 </details>

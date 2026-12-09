@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" style="display:block;max-width:100%;height:auto" role="img" aria-label="图 7-51 接线参考图"><title>图 7-51 修正后的接线参考图与代表端口地址</title><style>.f751-label{font:16px sans-serif;fill:#172a46}.f751-small{font-size:14px}.f751-title{font-size:25px;font-weight:bold}.f751-head{font-size:19px;font-weight:bold}.f751-mid{text-anchor:middle}.f751-right{text-anchor:end}.f751-sub{fill:#375273;font-size:14px}.f751-box{fill:#f5f8fc;stroke:#7491b3;stroke-width:1.5}.f751-wire{fill:none;stroke:#172a46;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style><rect width="1040" height="620" fill="white"/><g transform="translate(30 0)"><text x="480" y="38" class="f751-label f751-title f751-mid">图 7-51 · 8088、8253 与 8255 接线</text>
+<text x="480" y="68" class="f751-label f751-sub f751-mid">同名网络相连；/CS、/RD、/WR 均低有效</text>
+<rect x="150" y="101" width="235" height="223" rx="9" class="f751-box"/>
+<rect x="615" y="101" width="260" height="223" rx="9" class="f751-box"/>
+<text x="268" y="126" class="f751-label f751-head f751-mid">8253</text>
+<text x="745" y="126" class="f751-label f751-head f751-mid">8255</text>
+<text x="112" y="156" class="f751-label f751-right">D7…D0</text>
+<path d="M118 151H150" class="f751-wire"/>
+<text x="161" y="156" class="f751-label">D7…D0</text>
+<text x="112" y="184" class="f751-label f751-right">A1、A0</text>
+<path d="M118 179H150" class="f751-wire"/>
+<text x="161" y="184" class="f751-label">A1、A0</text>
+<text x="112" y="212" class="f751-label f751-right">/IOR、/IOW</text>
+<path d="M118 207H150" class="f751-wire"/>
+<text x="161" y="212" class="f751-label">/RD、/WR</text>
+<text x="112" y="240" class="f751-label f751-right">/CS_PIT</text>
+<path d="M118 235H150" class="f751-wire"/>
+<text x="161" y="240" class="f751-label">/CS</text>
+<text x="112" y="268" class="f751-label f751-right">1 MHz</text>
+<path d="M118 263H150" class="f751-wire"/>
+<text x="161" y="268" class="f751-label">CLK1</text>
+<text x="112" y="296" class="f751-label f751-right">+5 V</text>
+<path d="M118 291H150" class="f751-wire"/>
+<text x="161" y="296" class="f751-label">GATE1</text>
+<text x="577" y="156" class="f751-label f751-right">D7…D0</text>
+<path d="M583 151H615" class="f751-wire"/>
+<text x="626" y="156" class="f751-label">D7…D0</text>
+<text x="577" y="184" class="f751-label f751-right">A1、A0</text>
+<path d="M583 179H615" class="f751-wire"/>
+<text x="626" y="184" class="f751-label">A1、A0</text>
+<text x="577" y="212" class="f751-label f751-right">/IOR、/IOW</text>
+<path d="M583 207H615" class="f751-wire"/>
+<text x="626" y="212" class="f751-label">/RD、/WR</text>
+<text x="577" y="240" class="f751-label f751-right">/CS_PPI</text>
+<path d="M583 235H615" class="f751-wire"/>
+<text x="626" y="240" class="f751-label">/CS</text>
+<text x="577" y="268" class="f751-label f751-right">RESET</text>
+<path d="M583 263H615" class="f751-wire"/>
+<text x="626" y="268" class="f751-label">RESET</text>
+<text x="372" y="304" class="f751-label f751-right">OUT1</text>
+<text x="627" y="304" class="f751-label">PC0</text>
+<path d="M385 299H615" class="f751-wire"/>
+<text x="500" y="291" class="f751-label f751-sub f751-mid">100 Hz</text>
+<text x="865" y="183" class="f751-label f751-right">PA7…PA0</text>
+<path d="M875 178H909" class="f751-wire"/>
+<text x="916" y="183" class="f751-label">DISP</text>
+<text x="865" y="240" class="f751-label f751-right">PB7…PB0</text>
+<path d="M875 235H909" class="f751-wire"/>
+<text x="916" y="240" class="f751-label">K7…K0</text>
+<text x="747" y="280" class="f751-label f751-sub f751-mid">PC1…PC7：输入</text>
+<text x="480" y="351" class="f751-label f751-mid">DISP → 字形译码器 → LED；K7…K0 各自上拉，波段开关仅将选中位接地。</text>
+<rect x="36" y="383" width="435" height="216" rx="9" class="f751-box"/>
+<rect x="489" y="383" width="435" height="216" rx="9" class="f751-box"/>
+<text x="254" y="410" class="f751-label f751-head f751-mid">低有效片选逻辑</text>
+<text x="68" y="451" class="f751-label">I/O/M</text>
+<text x="73" y="477" class="f751-label">A15</text>
+<path d="M126 446H162 M126 472H162" class="f751-wire"/>
+<rect x="162" y="432" width="65" height="53" rx="9" class="f751-box"/>
+<text x="195" y="465" class="f751-label f751-mid">AND</text>
+<path d="M227 458H306V432H327 M260 458V483H282" class="f751-wire"/>
+<circle cx="260" cy="458" r="3" fill="#172a46"/><path d="M282 470L282 496L305 483Z" class="f751-wire"/><circle cx="310" cy="483" r="5" fill="white" stroke="#172a46" stroke-width="2"/>
+<path d="M315 483H327" class="f751-wire"/>
+<text x="335" y="437" class="f751-label">/CS_PIT</text>
+<text x="335" y="488" class="f751-label">/CS_PPI</text>
+<text x="66" y="528" class="f751-label">I/O 周期：A15＝0 → 8253；A15＝1 → 8255。</text>
+<text x="66" y="557" class="f751-label f751-sub">A14…A2 未译码，同一寄存器可有镜像端口。</text>
+<text x="707" y="410" class="f751-label f751-head f751-mid">代表端口地址与初始化</text>
+<text x="504" y="446" class="f751-label f751-small">8253（计数器 0、1、2、控制口）</text>
+<text x="907" y="446" class="f751-label f751-small f751-right">0000H–0003H</text>
+<text x="504" y="475" class="f751-label f751-small">8255（A、B、C、控制口）</text>
+<text x="907" y="475" class="f751-label f751-small f751-right">8000H–8003H</text>
+<text x="504" y="504" class="f751-label f751-small">8253：方式 3，二进制计数 10000</text>
+<text x="907" y="504" class="f751-label f751-small f751-right">76H → 0003H</text>
+<text x="504" y="533" class="f751-label f751-small">计数器 1：先低字节，再高字节</text>
+<text x="907" y="533" class="f751-label f751-small f751-right">10H、27H → 0001H</text>
+<text x="504" y="562" class="f751-label f751-small">8255：方式 0，A 出，B/C 入</text>
+<text x="907" y="562" class="f751-label f751-small f751-right">8BH → 8003H</text></g></svg>
