@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 630" role="img" aria-labelledby="title desc">
+<title id="title">8253 三级级联与 8088 接口</title>
+<desc id="desc">A15 至 A2 和提前有效的 I/O 周期信号产生片选；读写分别连到 RD 和 WR，不参与生成片选。低两位只选片内寄存器。上方依次给出三级级联。</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0v8l9-4z" fill="#173a5e"/></marker></defs>
+<rect x="1" y="1" width="1178" height="628" rx="16" fill="#f8fbff" stroke="#c1d2e1" stroke-width="2"/>
+<g font-family="system-ui,sans-serif" fill="#142f4b">
+<text x="30" y="44" font-size="28" font-weight="700">8253 三级级联与 8088 端口接线</text>
+<text x="31" y="80" font-size="18">GATE0、GATE1、GATE2 均接高；下列周期是初始化后的稳态周期。</text>
+<g fill="#e9f4ff" stroke="#547b9a" stroke-width="2">
+<rect x="112" y="112" width="245" height="104" rx="10"/><rect x="451" y="112" width="245" height="104" rx="10"/><rect x="790" y="112" width="245" height="104" rx="10"/>
+</g>
+<g font-size="20" text-anchor="middle">
+<text x="234" y="145">通道 0 · 方式 3 · N=20</text><text x="234" y="186">OUT0：10 μs 周期方波</text>
+<text x="573" y="145">通道 1 · 方式 2 · N=100</text><text x="573" y="186">OUT1：1 ms 周期负脉冲</text>
+<text x="912" y="145">通道 2 · 方式 2 · N=1000</text><text x="912" y="186">OUT2：1 s 周期负脉冲</text>
+</g>
+<g stroke="#173a5e" stroke-width="2" marker-end="url(#arr)" fill="none"><path d="M30 165H112"/><path d="M357 165H451"/><path d="M696 165H790"/></g>
+<g font-size="15" text-anchor="middle"><text x="65" y="147">2 MHz</text><text x="65" y="191">CLK0</text><text x="404" y="151">OUT0 → CLK1</text><text x="743" y="151">OUT1 → CLK2</text></g>
+<path d="M31 244H1148" stroke="#c1d2e1"/>
+<text x="31" y="278" font-size="21" font-weight="700">总线接口：先片选，再读写</text>
+<g fill="#fff" stroke="#547b9a" stroke-width="2"><rect x="325" y="300" width="400" height="98" rx="10"/><rect x="857" y="300" width="290" height="225" rx="10"/></g>
+<g font-size="18"><text x="34" y="335">已锁存的 A15…A2</text><text x="34" y="382">提前有效的 I/O 周期信号</text><text x="525" y="338" text-anchor="middle" font-weight="700">地址比较 + I/O 周期限定</text><text x="525" y="373" text-anchor="middle">匹配 A15…A2 = 3434H 时拉低 /CS</text><text x="910" y="327" font-weight="700">8253 总线端</text><text x="878" y="355">/CS</text><text x="878" y="431">A1、A0</text><text x="878" y="471">/RD、/WR</text><text x="878" y="511">D7…D0</text><text x="34" y="430">已锁存的 A1、A0（仅用于选片内端口）</text><text x="34" y="470">/IOR、/IOW（分别直连）</text><text x="34" y="510">系统数据总线 D7…D0</text></g>
+<g stroke="#173a5e" stroke-width="2" marker-end="url(#arr)" fill="none"><path d="M265 330H325"/><path d="M265 377H325"/><path d="M725 349H857"/><path d="M408 425H857"/><path d="M280 465H857"/><path d="M280 505H857" marker-start="url(#arr)"/></g>
+<text x="32" y="558" font-size="18" font-weight="700">端口：通道 0 = D0D0H　·　通道 1 = D0D1H　·　通道 2 = D0D2H　·　控制口 = D0D3H</text>
+<text x="32" y="598" font-size="17" fill="#8b4010">/CS 须先于 /RD、/WR 稳定；不要用同一条读写选通再临时产生 /CS。</text>
+</g></svg>

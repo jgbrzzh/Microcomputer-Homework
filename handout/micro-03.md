@@ -89,7 +89,7 @@ ROR BX,CL
 <details class="answer">
 <summary>展开解答</summary>
 
-BX=00B7H，ROL BX,1后为016EH；再ROR BX,3，依次为00B7H、805BH、C02DH。因此最终BX=C02DH。是16位BX循环移位，不能按8位BL移位计算。
+初值 BX=`0087H`。`ROL BX,1` 得 `010EH`；`ROR BX,CL`（CL=3）分三步得到 `0087H → 8043H → C021H`。所以 **BX=`C021H`**。按 16 位 BX 循环移位，不是按 8 位 BL。
 
 **快速核对。** 在同一个 16 位环上先左转 1 位再右转 3 位，等效于右转 2 位。原数低二位 `11` 移入最高两位。
 
