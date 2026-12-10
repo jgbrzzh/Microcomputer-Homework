@@ -274,3 +274,71 @@ BINLOOP:
 ANSWER至少预留8字节。SHL和ADC之间不能插入会改变CF的指令；MOV不改变CF。
 
 </details>
+
+### 第 4 章 · 录音重点补题 {#recording-drills-4}
+
+按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。
+
+#### 补题 1 · DB／DW／EQU：手排数据段 {#recording-drills-4-1}
+
+::: {.question}
+**题目**
+
+假定数据从偏移 `0000H` 开始：
+
+```asm
+X DB 12H, 34H
+K EQU 5
+Y DW 5678H
+Z DB K
+```
+
+写出 X、Y、Z 的首偏移和内存逐字节布局；K 占不占空间？
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+X=`0000H`，Y=`0002H`，Z=`0004H`；逐字节为 `12H 34H 78H 56H 05H`。`DW` 小端序；`EQU` 只定义汇编期常量，`Z DB K` 才实际占一字节。
+
+</details>
+
+#### 补题 2 · ASCII：字符常量和数字常量 {#recording-drills-4-2}
+
+::: {.question}
+**题目**
+
+补全 `'0'`、`'A'`、`'a'` 的 ASCII 值，再推导 `'7'`、`'D'`、`'f'`。`MOV AL,7` 和 `MOV AL,'7'` 分别装入什么？
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+三个起点是 `30H、41H、61H`。依次增加 7、3、5 得 `37H、44H、66H`。数字 7 装入 `07H`；字符 '7' 装入 `37H`。
+
+</details>
+
+#### 补题 3 · 把数据布局和程序结果串起来 {#recording-drills-4-3}
+
+::: {.question}
+**题目**
+
+假定 DS 已指向数据段，起始偏移 0。执行后 AX、BL 是多少？
+
+```asm
+A1 DB 34H
+N EQU 9
+A2 DW 1278H
+
+; 以下两条位于代码段
+MOV AX, WORD PTR [A1]
+MOV BL, N
+```
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+内存依次为 `34H 78H 12H`。从 A1 起读一字，低字节是 `34H`、高字节是 `78H`，AX=`7834H`；BL=`09H`。`EQU` 不会在 A1 和 A2 之间插入字节。
+
+</details>

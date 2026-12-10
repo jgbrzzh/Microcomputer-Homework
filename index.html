@@ -121,6 +121,8 @@ PDF 的页序。</p>
 单片机编程。第 5 章的片选译码和第 7 章的控制字、初始化仍要练。</p>
 <p>58 道勾选作业是原习题集，不等于 58
 道考试重点。原题、题图和折叠答案均保留；各章开头有本次范围提示。</p>
+<p><strong>录音明确点名的考点，用这 25 道新题过一遍。</strong> 共八组，放在各章与 51 自测末尾。先做再展开答案；这些是按录音整理的练习，不是原作业或原考试题。</p>
+<p><a href="#recording-drills-1">数与码／FLAGS</a> · <a href="#recording-drills-2">8086／8088</a> · <a href="#recording-drills-3">寻址与读程序</a> · <a href="#recording-drills-4">伪指令与 ASCII</a> · <a href="#recording-drills-5">存储器</a> · <a href="#recording-drills-6">I/O 与中断</a> · <a href="#recording-drills-7">8253／8255</a> · <a href="#recording-drills-51">51 硬件基础</a>。</p>
 <p><strong>录音补充（复核版）：</strong> 第 1 章要会判断
 <strong>CF、ZF、SF</strong> 并认出位号；第 8 章模拟量明确不考。51
 单片机占 <strong>15／100
@@ -283,6 +285,35 @@ CF=1（最高位有进位），OF=0（有符号结果没有溢出）。教材 1.
 255 个不同整数。8 位补码的零只有一种编码，空出一个编码给 −128。16
 位同理。</p>
 </details>
+<h3 id="recording-drills-1">第 1 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-1-1">补题 1 · 8 位编码：从真值往返</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>写出 −37 的 8 位原码、反码、补码；再把 8 位补码 <code>D6H</code> 还原为十进制真值。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>37 的二进制幅值是 <code>0100101</code>。−37 的原码、反码、补码分别是 <code>A5H</code>、<code>DAH</code>、<code>DBH</code>；<code>D6H</code> 的最高位是 1，按 8 位补码计算 <code>214−256=−42</code>。</p>
+</details>
+<h4 id="recording-drills-1-2">补题 2 · 16 位编码：符号位不能丢</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>写出 −300 的 16 位原码、反码和补码，再把补码 <code>8000H</code> 还原为真值。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p><code>300=012CH</code>。原码 <code>812CH</code>，反码 <code>FED3H</code>，补码 <code>FED4H</code>。<code>8000H</code> 作为 16 位补码是 −32768；不能按原码把它当成负零。</p>
+</details>
+<h4 id="recording-drills-1-3">补题 3 · 按位宽判断 CF／ZF／SF</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>先写运算结果，再分别给出 CF、ZF、SF 的值和位号：① 8 位 <code>FFH + 01H</code>；② 16 位 <code>0000H − 0001H</code>；③ 8 位 <code>7FH + 01H</code>。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>三个位号分别为 <strong>0、6、7</strong>。① <code>00H</code>：<code>1,1,0</code>（有进位、结果为零）；② <code>FFFFH</code>：<code>1,0,1</code>（有借位、最高位为 1）；③ <code>80H</code>：<code>0,0,1</code>（无最高位进位，但最高位为 1）。③ 的有符号溢出是 OF=1，不要把 OF 当作 CF。</p>
+</details>
 <h2 id="micro-2">微机原理第 2 章 · 微处理器技术</h2>
 <div id="scope-micro-2" class="question">
 <p><strong>重点：8086/8088 的
@@ -433,6 +464,35 @@ DS＝8200H，则当前数据段的最小地址是（　）H，最大地址是（
 展开解答
 </summary>
 <p>CPU、时钟/复位电路（如8284）、地址锁存器、必要的数据总线收发缓冲器、存储器、地址译码与读写控制电路，按应用再接I/O接口。地址/数据复用引脚须由ALE配合锁存器分离地址；否则地址在数据阶段不能稳定保持。最小模式由CPU产生主要总线控制信号，不要求再用8288总线控制器。</p>
+</details>
+<h3 id="recording-drills-2">第 2 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-2-1">补题 1 · 把寄存器分给 EU 和 BIU</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>按 8086 编程结构，把 AX、SI、BP、FLAGS、CS、SS、IP 分给 EU／BIU，并各说一个作用。EU 要读内存操作数时，谁去做总线访问？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>EU：AX 常作累加器，SI 常作源变址，BP 常用于访问栈中的数据，FLAGS 保存状态与控制标志。BIU：CS、SS 分别指示代码段和堆栈段，IP 与 CS 配合定位指令。实际存储器总线访问由 BIU 完成；BIU 可趁总线空闲预取，EU 从队列取指执行，转移到新指令流时重建预取队列。</p>
+</details>
+<h4 id="recording-drills-2-2">补题 2 · 最大／最小模式：谁发控制信号</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>系统甲由 CPU 直接给出主要总线控制信号；系统乙由 8288 根据 CPU 状态生成控制信号。分别是什么模式？两套系统还需要哪些类别的总线？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>甲是最小模式，乙是最大模式。两者都需要地址、数据、控制三类总线。最大模式下 CPU 提供总线状态，8288 译出存储器／I/O 读写等命令；8288 不替 CPU 生成地址或搬运数据。</p>
+</details>
+<h4 id="recording-drills-2-3">补题 3 · 8086／8088：复用线怎样接</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>两种 CPU 各有多少位地址和外部数据总线？若芯片的复用线在 T1 是地址，之后是数据，为什么不能直连地址译码器？举例把 ALE、/RD 和 A15 分类。 <code>RESET</code>、<code>READY</code>、<code>INTR</code> 各大致做什么？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>地址均为 20 位；外部数据分别是 8086 的 16 位、8088 的 8 位。用 ALE 配合锁存器在地址阶段锁住低位地址，才能在同一引脚改传数据时保持片选稳定。ALE 和 <code>/RD</code> 是控制信号，A15 是地址信号；复用引脚在不同阶段可承担不同功能。 <code>RESET</code> 用于复位，<code>READY</code> 反映设备是否就绪（可引入等待），<code>INTR</code> 是可屏蔽中断请求。</p>
 </details>
 <h2 id="micro-3">微机原理第 3 章 · 指令集</h2>
 <div id="scope-micro-3" class="question">
@@ -697,6 +757,51 @@ REP MOVSB
 CLD</code></pre>
 <p>这里“从2000H开始的区域”指目的区基址2000H。若另行规定第一份读出的数据必须直接写到2000H，才应把DI改为2000H，此时目的区变成1FF0H～2000H，含义不同。答题应区分区域起始地址与递减搬运时的首个写入地址。</p>
 </details>
+<h3 id="recording-drills-3">第 3 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-3-1">补题 1 · 一条指令：两个操作数分别判寻址</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>设 DS=<code>1000H</code>、BX=<code>0010H</code>、SI=<code>0004H</code>。执行 <code>MOV AL,[BX+SI+2]</code>。写出源与目的寻址方式、源物理地址；若该内存字节为 <code>5AH</code>，AL 变成什么？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>源是带位移的基址变址寻址，默认段 DS；目的为寄存器寻址。有效地址 <code>0016H</code>，物理地址 <code>10016H</code>；执行后 AL=<code>5AH</code>。</p>
+</details>
+<h4 id="recording-drills-3-2">补题 2 · 五条指令：追踪 AX</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>依次执行以下五条，逐条写出 AX 的值，特别留意最后一次交换的是哪两个寄存器。</p>
+<pre class="asm"><code>MOV AX, 1205H
+MOV BL, 03H
+ADD AL, BL
+SHL AL, 1
+XCHG AH, AL</code></pre>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>AX 依次为 <code>1205H → 1205H → 1208H → 1210H → 1012H</code>。第二条只写 BL；最后 AH 与 AL 交换，不影响 BL。</p>
+</details>
+<h4 id="recording-drills-3-3">补题 3 · 十条以内：读懂一段短程序</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>假定 DS:SI 指向 4 个字节 <code>41H、30H、39H、61H</code>。程序的用途是什么？执行完 AL 为多少？</p>
+<pre class="asm"><code>MOV CX, 4
+XOR AL, AL
+again:
+CMP BYTE PTR [SI], '0'
+JB next
+CMP BYTE PTR [SI], '9'
+JA next
+INC AL
+next:
+INC SI
+LOOP again</code></pre>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p><code>JB</code>、<code>JA</code> 做无符号比较；只有 <code>30H–39H</code> 会执行 <code>INC AL</code>。程序统计这 4 个字节里的 ASCII 数字字符，AL=<code>02H</code>。</p>
+</details>
 <h2 id="micro-4">微机原理第 4 章 · 汇编语言程序设计</h2>
 <div id="scope-micro-4" class="question">
 <p><strong>重点：<code>DB</code>、<code>DW</code> 数据定义与
@@ -943,6 +1048,47 @@ BINLOOP:
     LOOP BINLOOP</code></pre>
 <p>ANSWER至少预留8字节。SHL和ADC之间不能插入会改变CF的指令；MOV不改变CF。</p>
 </details>
+<h3 id="recording-drills-4">第 4 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-4-1">补题 1 · DB／DW／EQU：手排数据段</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>假定数据从偏移 <code>0000H</code> 开始：</p>
+<pre class="asm"><code>X DB 12H, 34H
+K EQU 5
+Y DW 5678H
+Z DB K</code></pre>
+<p>写出 X、Y、Z 的首偏移和内存逐字节布局；K 占不占空间？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>X=<code>0000H</code>，Y=<code>0002H</code>，Z=<code>0004H</code>；逐字节为 <code>12H 34H 78H 56H 05H</code>。<code>DW</code> 小端序；<code>EQU</code> 只定义汇编期常量，<code>Z DB K</code> 才实际占一字节。</p>
+</details>
+<h4 id="recording-drills-4-2">补题 2 · ASCII：字符常量和数字常量</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>补全 <code>'0'</code>、<code>'A'</code>、<code>'a'</code> 的 ASCII 值，再推导 <code>'7'</code>、<code>'D'</code>、<code>'f'</code>。<code>MOV AL,7</code> 和 <code>MOV AL,'7'</code> 分别装入什么？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>三个起点是 <code>30H、41H、61H</code>。依次增加 7、3、5 得 <code>37H、44H、66H</code>。数字 7 装入 <code>07H</code>；字符 '7' 装入 <code>37H</code>。</p>
+</details>
+<h4 id="recording-drills-4-3">补题 3 · 把数据布局和程序结果串起来</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>假定 DS 已指向数据段，起始偏移 0。执行后 AX、BL 是多少？</p>
+<pre class="asm"><code>A1 DB 34H
+N EQU 9
+A2 DW 1278H
+
+; 以下两条位于代码段
+MOV AX, WORD PTR [A1]
+MOV BL, N</code></pre>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>内存依次为 <code>34H 78H 12H</code>。从 A1 起读一字，低字节是 <code>34H</code>、高字节是 <code>78H</code>，AX=<code>7834H</code>；BL=<code>09H</code>。<code>EQU</code> 不会在 A1 和 A2 之间插入字节。</p>
+</details>
 <h2 id="micro-5">微机原理第 5 章 · 半导体存储器</h2>
 <div id="scope-micro-5" class="question">
 <p><strong>重点：存储器构建与地址范围双向转换，地址线、数据线、片选的接法。</strong>
@@ -1145,6 +1291,35 @@ RAM，加入一位银行选择 B。只在重叠区使用 B：B＝0 时选 ROM，
 RAM3。非重叠区始终照常选 RAM。上电默认选 ROM，使 8088 能从 FFFF0H
 的复位入口取指。写切换程序时应让执行位置处于切换后仍可见的地址区。</p>
 </details>
+<h3 id="recording-drills-5">第 5 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-5-1">补题 1 · 看接线反推范围：哪根高位造成镜像</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>8088 接一片 <code>8K×8</code> ROM，A0–A12 直连。低有效 <code>/CS</code> 在 <code>A19…A17=101</code> 且 <code>A15…A13=010</code> 时有效，A16 未参与译码；ROM 只响应存储器读。列出完整地址范围。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>片内低 13 位对应 <code>0000H–1FFFH</code>。A16=0 时范围 <code>A4000H–A5FFFH</code>；A16=1 时范围 <code>B4000H–B5FFFH</code>。是同一片 ROM 的两个窗口，不是 16 KiB 物理容量。</p>
+</details>
+<h4 id="recording-drills-5-2">补题 2 · 按目标地址设计：先扩位，再扩字</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>8088 用 <code>8K×4</code> SRAM 组成 32 KiB，映射到 <code>40000H–47FFFH</code>。求片数并写明 A、D、/CS、/OE、/WE 怎样接。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>每组两片扩成 <code>8K×8</code>；四组共 <strong>8 片</strong>。所有芯片 A0–A12 接片内地址；组内一片接 D0–D3，一片接 D4–D7，两片共用同一 <code>/CS</code>。用 A13、A14 选四组，A19–A15=<code>01000</code> 限定窗口；<code>/OE</code> 接低有效存储器读，<code>/WE</code> 接低有效存储器写。</p>
+</details>
+<h4 id="recording-drills-5-3">补题 3 · 同一译码思路：ROM 与 RAM 放进两个窗口</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>8088 用一片 <code>8K×8</code> ROM 放 <code>E0000H–E1FFFH</code>，一片 <code>8K×8</code> RAM 放 <code>E2000H–E3FFFH</code>。怎样用一根不同的地址线区分两片？ROM 的写控制怎么处理？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>两片 A0–A12 到芯片地址、D0–D7 到总线。以 A19–A14=<code>111000</code> 作共同使能，再用 A13 区分：0 选 ROM、1 选 RAM。存储器读接 <code>/OE</code>；只有 RAM <code>/WE</code> 接存储器写，ROM 若有编程／写使能引脚，正常读模式按器件规格保持无效。</p>
+</details>
 <h2 id="micro-6">微机原理第 6 章 · 输入输出和中断技术</h2>
 <div id="scope-micro-6" class="question">
 <p><strong>重点：接口是 CPU 与外设之间的电路；教材 6.3 四种 I/O
@@ -1287,6 +1462,35 @@ RAM3。非重叠区始终照常选 RAM。上电默认选 ROM，使 8088 能从 F
 展开解答
 </summary>
 <p>有有效INTR请求、IF=1、当前指令执行到可接受中断的边界，且不处在体系结构规定的暂时禁止窗口内，例如修改SS相关指令后的保护窗口。若由8259A管理，还须该请求未被屏蔽且通过优先级判定。LOCK等操作不能被理解为允许在任意内部步骤拆开执行。</p>
+</details>
+<h3 id="recording-drills-6">第 6 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-6-1">补题 1 · 接口到底在 CPU 和外设之间做什么</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>键盘按下后送来一个键码，CPU 可能正在做别的事。接口电路可以怎样保存这个键码，并让 CPU 知道能读了？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>接口可用数据锁存器暂存键码、用状态位表明有新数据；CPU 通过译码选中的数据／状态端口访问。接口也可发中断请求，CPU 再从数据端口读。接口不只是接线，还负责缓冲、状态和速度／时序配合。</p>
+</details>
+<h4 id="recording-drills-6-2">补题 2 · 四种 I/O 方式：谁等待，谁搬数据</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>给四种情形配方式：① 外设保证始终就绪；② CPU 循环看 READY；③ 外设就绪后叫 CPU 来搬一个字节；④ CPU 配好起址和长度，由另一硬件连搬一块数据。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>① 无条件传送；② 查询；③ 中断传送，数据通常仍由 CPU 搬；④ DMA，由 DMA 控制器取得总线后搬运数据，CPU 负责事先配置等工作。</p>
+</details>
+<h4 id="recording-drills-6-3">补题 3 · 中断源与响应顺序</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>一个外设通过 INTR 请求 8086，处理器接受后，接口提供中断类型号 <code>32H</code>。指出中断源、向量表项首址，并从响应写到返回。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>外设或代表它发请求的接口是这个硬件中断的来源。表项首址 <code>4×32H=C8H</code>，即 <code>0000:00C8H</code>，是表项地址而非 ISR 入口。CPU 在允许时应答，保存 FLAGS、CS、IP，清 IF、TF，再从表项取新 IP、CS。服务程序按需保护／恢复寄存器和处理外设；若用了要求 EOI 的中断控制器按题意发 EOI，最终 <code>IRET</code> 恢复 IP、CS、FLAGS。</p>
 </details>
 <h2 id="micro-7">微机原理第 7 章 · 串行与并行数字接口</h2>
 <div id="scope-micro-7" class="question">
@@ -1664,6 +1868,59 @@ IO_CONTROL ENDP</code></pre>
 <figcaption aria-hidden="true">图7-51端口
 100Hz方波及I/O子程序接线参考图</figcaption>
 </figure>
+</details>
+<h3 id="recording-drills-7">第 7 章 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-7-1">补题 1 · 串行还是并行：用传输过程说明</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>两台设备传一个 8 位字节。甲的数据线上按拍依次送 8 位；乙有 8 条数据线，同一时刻送 8 位。分别是哪种？若甲用异步串行，还须约定什么？</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>甲是串行，乙是并行。异步串行的收发双方至少须约定波特率和帧格式，如数据位、校验位、停止位。这里比较的是数据位怎样送，不把时钟线、地线等统算为数据线。</p>
+</details>
+<h4 id="recording-drills-7-2">补题 2 · 8253：六种方式辨认，再算方式 2／3</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>把以下六项按方式号 0–5 排序：方波、软件触发选通、周期窄低脉冲、计满翻高、硬件触发选通、硬件可重触发单稳。若方式 2 和 3 均取 <code>N=5</code>、GATE 保持高，各画一周期高低电平。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>方式 0–5 依次是：计满翻高、硬件可重触发单稳、周期窄低脉冲、方波、软件触发选通、硬件触发选通。稳态下方式 2 是高 4 个 CLK、低 1 个 CLK；方式 3 是高 3 个 CLK、低 2 个 CLK；两者周期都是 5 个 CLK。</p>
+</details>
+<h4 id="recording-drills-7-3">补题 3 · 8253 初始化：把频率、方式和字节顺序连起来</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>8253 的通道 0 为 <code>300H</code>、控制口为 <code>303H</code>。输入 2 MHz，要求方式 2 输出 1 kHz，二进制，先低后高。写初始化程序段。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p><code>N=2000=07D0H</code>，控制字为 <code>00 11 010 0B=34H</code>。端口大于 <code>FFH</code>，用 DX。</p>
+<pre class="asm"><code>MOV DX, 303H
+MOV AL, 34H
+OUT DX, AL
+MOV DX, 300H
+MOV AL, 0D0H
+OUT DX, AL
+MOV AL, 07H
+OUT DX, AL</code></pre>
+</details>
+<h4 id="recording-drills-7-4">补题 4 · 8255 初始化：读按键、写指示灯</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>8255 的 A、B、C、控制口分别为 <code>320H–323H</code>。B 口接独立按键，A 口接灯，C 上／下半均置输出。无握手，写初始化并把 B 的原始输入送 A。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>方式 0，A 输出、B 输入、C 上／下输出，方式字 <code>10000010B=82H</code>。不另加有效电平反相，因为题目要求送原始输入。</p>
+<pre class="asm"><code>MOV DX, 323H
+MOV AL, 82H
+OUT DX, AL
+MOV DX, 321H
+IN  AL, DX
+MOV DX, 320H
+OUT DX, AL</code></pre>
 </details>
 <h2 id="mcu-basics">单片机 · 基本概念与硬件组成</h2>
 <div id="scope-mcu-basics" class="question">
@@ -2049,6 +2306,35 @@ I/O。用一句话解释为什么称它为单片机，并指出 Flash、RAM 各�
 </summary>
 <p>第一次压栈写入 [30H]＝36H，第二次写入 [31H]＝5AH。弹出时先从 31H 读出
 5AH，再将 SP 减 1，所以最终 SP＝30H。</p>
+</details>
+<h3 id="recording-drills-51">51 单片机 · 录音重点补题</h3>
+<p>按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。</p>
+<h4 id="recording-drills-51-1">补题 1 · 最小系统：排查接错的 EA</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>AT89C51 程序烧在片内。有电、有晶振，RST 上电先高后低，但 EA 接地。复位后第一条指令从哪里取？怎样改？复述最小系统四块。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>复位 PC 为 <code>0000H</code>；EA 低时从片外程序存储器取指。要执行片内程序，把 EA 置高。最小系统要检查电源和地、时钟、有效的复位脉冲、EA 的正确接法。录音没确认是否必须画图，练这题是为了理解连线。</p>
+</details>
+<h4 id="recording-drills-51-2">补题 2 · 四种需求选四个片内模块</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>读一排并行开关、向电脑发串行数据、外部事件来了才响应、统计外部脉冲，分别优先用 51 的哪类片内模块？不写程序。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>依次是 <strong>并行 I/O、串口、外部中断、定时器／计数器的外部计数模式</strong>。同一个定时器／计数器如果按内部时基累加，用途就是定时。</p>
+</details>
+<h4 id="recording-drills-51-3">补题 3 · 单片机和微机：比较集成方式</h4>
+<div class="question">
+<p><strong>题目</strong></p>
+<p>用一句话区分典型 8088 实验箱与 AT89C51 单片机方案；再给一个只讲模块分工、不写程序的小应用。</p>
+</div>
+<details class="answer">
+<summary>展开解答</summary>
+<p>典型 8088 系统需外接存储器和多种接口芯片，AT89C51 在一片上集成 CPU、程序／数据存储和若干接口。例：按键触发外部中断，CPU 通过并口改变指示灯，定时器决定亮多久。应用只用于理解模块，不当作额外考试要求。</p>
 </details>
   </main>
   <footer class="wrap"><a href="#start">返回题目目录 ↑</a></footer>

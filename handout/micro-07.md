@@ -309,3 +309,88 @@ IO_CONTROL ENDP
 ![图7-51端口 100Hz方波及I/O子程序接线参考图](assets/c7d05-solution.svg)
 
 </details>
+
+### 第 7 章 · 录音重点补题 {#recording-drills-7}
+
+按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。
+
+#### 补题 1 · 串行还是并行：用传输过程说明 {#recording-drills-7-1}
+
+::: {.question}
+**题目**
+
+两台设备传一个 8 位字节。甲的数据线上按拍依次送 8 位；乙有 8 条数据线，同一时刻送 8 位。分别是哪种？若甲用异步串行，还须约定什么？
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+甲是串行，乙是并行。异步串行的收发双方至少须约定波特率和帧格式，如数据位、校验位、停止位。这里比较的是数据位怎样送，不把时钟线、地线等统算为数据线。
+
+</details>
+
+#### 补题 2 · 8253：六种方式辨认，再算方式 2／3 {#recording-drills-7-2}
+
+::: {.question}
+**题目**
+
+把以下六项按方式号 0–5 排序：方波、软件触发选通、周期窄低脉冲、计满翻高、硬件触发选通、硬件可重触发单稳。若方式 2 和 3 均取 `N=5`、GATE 保持高，各画一周期高低电平。
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+方式 0–5 依次是：计满翻高、硬件可重触发单稳、周期窄低脉冲、方波、软件触发选通、硬件触发选通。稳态下方式 2 是高 4 个 CLK、低 1 个 CLK；方式 3 是高 3 个 CLK、低 2 个 CLK；两者周期都是 5 个 CLK。
+
+</details>
+
+#### 补题 3 · 8253 初始化：把频率、方式和字节顺序连起来 {#recording-drills-7-3}
+
+::: {.question}
+**题目**
+
+8253 的通道 0 为 `300H`、控制口为 `303H`。输入 2 MHz，要求方式 2 输出 1 kHz，二进制，先低后高。写初始化程序段。
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+`N=2000=07D0H`，控制字为 `00 11 010 0B=34H`。端口大于 `FFH`，用 DX。
+
+```asm
+MOV DX, 303H
+MOV AL, 34H
+OUT DX, AL
+MOV DX, 300H
+MOV AL, 0D0H
+OUT DX, AL
+MOV AL, 07H
+OUT DX, AL
+```
+
+</details>
+
+#### 补题 4 · 8255 初始化：读按键、写指示灯 {#recording-drills-7-4}
+
+::: {.question}
+**题目**
+
+8255 的 A、B、C、控制口分别为 `320H–323H`。B 口接独立按键，A 口接灯，C 上／下半均置输出。无握手，写初始化并把 B 的原始输入送 A。
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+方式 0，A 输出、B 输入、C 上／下输出，方式字 `10000010B=82H`。不另加有效电平反相，因为题目要求送原始输入。
+
+```asm
+MOV DX, 323H
+MOV AL, 82H
+OUT DX, AL
+MOV DX, 321H
+IN  AL, DX
+MOV DX, 320H
+OUT DX, AL
+```
+
+</details>

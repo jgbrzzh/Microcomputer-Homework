@@ -311,3 +311,74 @@ CLD
 这里“从2000H开始的区域”指目的区基址2000H。若另行规定第一份读出的数据必须直接写到2000H，才应把DI改为2000H，此时目的区变成1FF0H～2000H，含义不同。答题应区分区域起始地址与递减搬运时的首个写入地址。
 
 </details>
+
+### 第 3 章 · 录音重点补题 {#recording-drills-3}
+
+按本次课堂复习要求自测。点击「展开解答」核对；旧作业题号不变。
+
+#### 补题 1 · 一条指令：两个操作数分别判寻址 {#recording-drills-3-1}
+
+::: {.question}
+**题目**
+
+设 DS=`1000H`、BX=`0010H`、SI=`0004H`。执行 `MOV AL,[BX+SI+2]`。写出源与目的寻址方式、源物理地址；若该内存字节为 `5AH`，AL 变成什么？
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+源是带位移的基址变址寻址，默认段 DS；目的为寄存器寻址。有效地址 `0016H`，物理地址 `10016H`；执行后 AL=`5AH`。
+
+</details>
+
+#### 补题 2 · 五条指令：追踪 AX {#recording-drills-3-2}
+
+::: {.question}
+**题目**
+
+依次执行以下五条，逐条写出 AX 的值，特别留意最后一次交换的是哪两个寄存器。
+
+```asm
+MOV AX, 1205H
+MOV BL, 03H
+ADD AL, BL
+SHL AL, 1
+XCHG AH, AL
+```
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+AX 依次为 `1205H → 1205H → 1208H → 1210H → 1012H`。第二条只写 BL；最后 AH 与 AL 交换，不影响 BL。
+
+</details>
+
+#### 补题 3 · 十条以内：读懂一段短程序 {#recording-drills-3-3}
+
+::: {.question}
+**题目**
+
+假定 DS:SI 指向 4 个字节 `41H、30H、39H、61H`。程序的用途是什么？执行完 AL 为多少？
+
+```asm
+MOV CX, 4
+XOR AL, AL
+again:
+CMP BYTE PTR [SI], '0'
+JB next
+CMP BYTE PTR [SI], '9'
+JA next
+INC AL
+next:
+INC SI
+LOOP again
+```
+:::
+
+<details class="answer">
+<summary>展开解答</summary>
+
+`JB`、`JA` 做无符号比较；只有 `30H–39H` 会执行 `INC AL`。程序统计这 4 个字节里的 ASCII 数字字符，AL=`02H`。
+
+</details>
