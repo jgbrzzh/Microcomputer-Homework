@@ -107,7 +107,9 @@ ROM要求FE000H～FFFFFH，RAM要求F0000H～F1FFFH，各8KiB。器件为2764（
 
 易错：若将CPU A0直接接所有芯片A0而忽略双体选择，将不能正确实现8086的字节/字访问。用2片8K芯片却声称全部容量都落在8KiB区域内，也不成立，必须说明本设计使用半片容量。
 
-![8086的8KiB ROM和8KiB RAM接线参考图](assets/c5d02-solution.png)
+图中 L_A 表示用 ALE 锁存后的地址，/L_BHE 表示锁存后的低有效 /BHE。不要直接拿 AD0 或 /BHE/S7 在数据阶段做片选。
+
+![8086 双存储体完整接线：ALE 地址锁存、74LS138 译码、奇偶片选和 4 片 ROM／RAM](assets/c5d02-solution.svg)
 
 </details>
 

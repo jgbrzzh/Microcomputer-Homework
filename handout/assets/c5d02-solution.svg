@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" role="img" aria-labelledby="title desc">
+<title id="title">8086 双存储体：地址锁存、74LS138 译码和 4 片存储器接线</title>
+<desc id="desc">ALE 锁存复用地址及低有效 BHE。74LS138 通过高四位全一使能，Y0 选 RAM，Y7 选 ROM。各区域分别用锁存后的 A0 与 BHE 选低、高存储体。图内相同网络名相连。</desc>
+<defs><marker id="arr" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0v8l10-4z" fill="#214e71"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#18344d}.title{font-size:34px;font-weight:bold}.section{font-size:24px;font-weight:bold}.sub{font-size:21px;font-weight:bold}.small{font-size:16px}.box{fill:#fff;stroke:#7898b2;stroke-width:1.6}.blue{fill:#eaf4ff;stroke:#7898b2;stroke-width:1.6}.wire,.arrow{fill:none;stroke:#214e71;stroke-width:2}.arrow{marker-end:url(#arr)}</style>
+<rect x="1" y="1" width="1198" height="1098" rx="16" fill="#f8fbfe" stroke="#abc1d3" stroke-width="2"/>
+<text x="32" y="49" class="title">第 5 章设计 2 · 8086 双存储体接线</text>
+<text x="32" y="81" class="small">同名网络相连。/ 表示低有效；L_ 表示锁存后的地址，/L_BHE 表示锁存后的 /BHE。</text>
+<text x="32" y="122" class="section">① 先用 ALE 锁存复用引脚</text>
+<rect x="35" y="143" width="337" height="144" rx="10" class="box"/><rect x="445" y="143" width="288" height="144" rx="10" class="blue"/><rect x="807" y="143" width="358" height="144" rx="10" class="box"/>
+<text x="50" y="176" class="sub">8086 原始复用引脚</text><text x="50" y="208">AD15～AD0（T1 时为地址）</text>
+<text x="50" y="236">A19/S6～A16/S3 与 /BHE/S7</text>
+<text x="50" y="264">ALE → 三片锁存器的 STB</text>
+<text x="462" y="176" class="sub">3 片 8282 地址锁存器</text><text x="462" y="208">前两片锁存低 16 位</text>
+<text x="462" y="236">第三片锁存高 4 位和 /BHE</text>
+<text x="462" y="264">/OE 接低，未用输入接固定电平</text>
+<text x="821" y="176" class="sub">锁存输出 / 独立数据总线</text><text x="821" y="208">L_A19～L_A0、/L_BHE</text>
+<text x="821" y="236">AD15～AD0 另经数据通路</text>
+<text x="821" y="264">形成 SYS_D15～D0，不走地址锁存器</text>
+<path d="M372 216H445" class="arrow"/><path d="M733 216H807" class="arrow"/>
+<text x="32" y="328" class="section">② 74LS138 选地址区，再选奇偶存储体</text>
+<rect x="35" y="349" width="278" height="213" rx="10" class="box"/><rect x="377" y="349" width="319" height="213" rx="10" class="blue"/><rect x="760" y="349" width="405" height="213" rx="10" class="box"/>
+<text x="51" y="384" class="sub">译码输入</text><text x="51" y="417">L_A19～L_A16 → 四输入与门</text>
+<text x="51" y="445">L_A15 → C</text>
+<text x="51" y="473">L_A14 → B</text>
+<text x="51" y="501">L_A13 → A</text>
+<text x="51" y="529">GND → /G2A、/G2B</text>
+<text x="395" y="384" class="sub">74LS138</text><text x="395" y="417">G1 ← 高 4 位的与门输出</text>
+<text x="395" y="445">C、B、A ← 锁存地址</text>
+<text x="395" y="473">/G2A、/G2B 均接低</text>
+<text x="395" y="501">/Y0 → RAM 区，F0000H～F1FFFH</text>
+<text x="395" y="529">/Y7 → ROM 区，FE000H～FFFFFH</text>
+<text x="778" y="384" class="sub">4 个或门：生成各芯片的低有效片选</text><text x="778" y="417">/RAM_L = /Y0 OR L_A0</text>
+<text x="778" y="445">/RAM_H = /Y0 OR /L_BHE</text>
+<text x="778" y="473">/ROM_L = /Y7 OR L_A0</text>
+<text x="778" y="501">/ROM_H = /Y7 OR /L_BHE</text>
+<text x="778" y="540" class="small">L_A0 = 0 选低体；/L_BHE = 0 选高体。</text>
+<path d="M313 450H377" class="arrow"/><path d="M696 450H760" class="arrow"/>
+<text x="32" y="603" class="section">③ 四片存储器分别接线</text>
+<rect x="35" y="622" width="546" height="168" rx="10" class="box"/><text x="50" y="652" class="sub">低字节 RAM · 6264</text><text x="50" y="683">L_A1～L_A12 → 芯片 A0～A11；芯片 A12 → GND</text>
+<text x="50" y="711">SYS_D7～D0 ↔ 芯片 D7～D0；/RAM_L → /CS1</text>
+<text x="50" y="739">/MEMR → /OE；/MEMW → /WE；CS2 → +5 V</text><text x="50" y="770" class="small">每片只使用低 4 KiB；电源脚按器件要求连接。</text>
+<rect x="619" y="622" width="546" height="168" rx="10" class="box"/><text x="634" y="652" class="sub">高字节 RAM · 6264</text><text x="634" y="683">L_A1～L_A12 → 芯片 A0～A11；芯片 A12 → GND</text>
+<text x="634" y="711">SYS_D15～D8 ↔ 芯片 D7～D0；/RAM_H → /CS1</text>
+<text x="634" y="739">/MEMR → /OE；/MEMW → /WE；CS2 → +5 V</text><text x="634" y="770" class="small">每片只使用低 4 KiB；电源脚按器件要求连接。</text>
+<rect x="35" y="807" width="546" height="168" rx="10" class="box"/><text x="50" y="837" class="sub">低字节 ROM · 2764</text><text x="50" y="868">L_A1～L_A12 → 芯片 A0～A11；芯片 A12 → GND</text>
+<text x="50" y="896">SYS_D7～D0 ← 芯片 D7～D0；/ROM_L → /CE</text>
+<text x="50" y="924">/MEMR → /OE；编程脚按器件手册接正常读模式</text><text x="50" y="955" class="small">每片只使用低 4 KiB；电源脚按器件要求连接。</text>
+<rect x="619" y="807" width="546" height="168" rx="10" class="box"/><text x="634" y="837" class="sub">高字节 ROM · 2764</text><text x="634" y="868">L_A1～L_A12 → 芯片 A0～A11；芯片 A12 → GND</text>
+<text x="634" y="896">SYS_D15～D8 ← 芯片 D7～D0；/ROM_H → /CE</text>
+<text x="634" y="924">/MEMR → /OE；编程脚按器件手册接正常读模式</text><text x="634" y="955" class="small">每片只使用低 4 KiB；电源脚按器件要求连接。</text>
+<text x="35" y="1010" class="small">RAM 数据可双向；ROM 数据只从芯片输出到总线。/MEMR、/MEMW 只在存储器访问时有效。</text>
+<text x="35" y="1042" class="small">例：读 F0000H 字节只选 RAM_L；读 F0001H 字节只选 RAM_H；读 F0000H 字同时选两片。</text>
+<text x="35" y="1072" class="small">奇地址的字不能在一个总线周期读完；复位入口 FFFF0H 位于 ROM 地址区。</text>
+</svg>
