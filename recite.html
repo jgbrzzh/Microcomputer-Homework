@@ -17,6 +17,11 @@ article{border:1px solid var(--line);border-radius:20px;background:white;padding
 small,summary,#stats{color:var(--quiet);font-size:14px}
 progress{width:100%;accent-color:#0d625d;height:10px}
 summary{cursor:pointer}#list button{display:block;text-align:left;width:100%;margin:6px 0}
+#log{margin:10px 0}
+#entries{max-height:44vh;overflow:auto}
+#entries p{border-top:1px solid var(--line);padding:10px 0;margin:0}
+#entries b{color:#0d625d;margin-left:12px}
+#entries .miss{color:#a44019}
 </style>
 <body>
 <a href="index.html#exam-scope">← 微机讲义 · 考前重点</a>
@@ -26,6 +31,12 @@ summary{cursor:pointer}#list button{display:block;text-align:left;width:100%;mar
 <p>按 19 点 05 分录音复核稿选题，时间为原录音位置。题目和答案据讲义整理，分组是复习建议。先背概念，再背做题规则。计算、接线和程序段请回讲义动笔练。</p>
 <p>21:51 点名 8253 方式 2、3 最容易考。23:26 模拟量不考。23:39 起明确 51 单片机占 15 分，不考单片机编程。25:00 提到最小系统，是否要求画图听不清。</p></details>
 <p id="stats"></p><progress id="bar"></progress>
+<details id="log">
+<summary id="logTitle">做题记录</summary>
+<small>按本机时间倒序排列，仅保存在当前浏览器。每次自评都会单独记录。</small>
+<div id="entries"></div>
+<button id="more" hidden>查看更多</button>
+</details>
 <div class="row" id="tabs"></div>
 <div class="row"><select id="chapter" aria-label="章节"><option value="">全部章节</option></select><input type="search" id="query" placeholder="搜索题目或答案" aria-label="搜索题目或答案"><button id="shuffle">随机打乱</button></div>
 <article id="card">
@@ -130,8 +141,35 @@ function render(){
  $('solution').hidden=true;$('show').hidden=false
  $('source').href='index.html#scope-'+(x.c==='8'?'mcu-basics':'micro-'+x.c)
 }
+let limit=30
+function renderLog(){
+ const attempts=db.attempts||[]
+ $('logTitle').textContent='做题记录 · '+attempts.length+' 次'
+ if(!$('log').open)return
+ const entries=$('entries')
+ entries.textContent=attempts.length?'':'暂无记录。查看答案后，点“已掌握”或“没记住”即可记录。'
+ for(const attempt of attempts.slice(-limit).reverse()){
+  const row=document.createElement('p')
+  const time=document.createElement('small')
+  time.textContent=new Date(attempt.at).toLocaleString('zh-CN',{hour12:false})
+  const result=document.createElement('b')
+  result.textContent=attempt.ok?'已掌握':'没记住'
+  if(!attempt.ok)result.className='miss'
+  row.append(time,result,document.createElement('br'),attempt.question)
+  entries.append(row)
+ }
+ $('more').hidden=attempts.length<=limit
+}
+$('log').ontoggle=renderLog
+$('more').onclick=()=>{limit+=30;renderLog()}
+renderLog()
 function grade(ok){
- const x=deck[pos];save(x,{ok})
+ const x=deck[pos]
+ db.attempts??=[]
+ db.attempts.push({at:Date.now(),question:x.q,ok})
+ save(x,{ok})
+ renderLog()
+ $('entries').scrollTop=0
  if(!match(x,mode))deck.splice(pos,1)
  else pos++
  if(pos>=deck.length)pos=0
