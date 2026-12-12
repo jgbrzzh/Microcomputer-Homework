@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>录音重点背诵 · 微机原理与接口技术</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{max-width:840px;margin:auto;padding:24px 16px}
+h1{color:var(--ink);font-size:clamp(26px,5vw,36px);margin:14px 0 0}
+p{margin:8px 0}button,input,select{font:inherit;border:1px solid #bfced8;color:inherit;background:white;padding:8px 14px;border-radius:10px;max-width:100%}
+button,select{cursor:pointer}button:hover,button.active,.primary{background:#0d625d;color:white}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+#query{flex:1;min-width:140px}
+article{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(16px,4vw,34px);margin:16px 0;box-shadow:0 10px 30px #14294109}
+#question{font-size:22px;border:none;margin:20px 0;padding:0;background:none;color:var(--ink)}
+#answer{white-space:pre-line;padding:16px;border-left:4px solid #14847a;background:#eff8f6;margin:16px 0;font-size:18px}
+small,summary,#stats{color:var(--quiet);font-size:14px}
+progress{width:100%;accent-color:#0d625d;height:10px}
+summary{cursor:pointer}#list button{display:block;text-align:left;width:100%;margin:6px 0}
+</style>
+<body>
+<a href="index.html#exam-scope">← 微机讲义 · 考前重点</a>
+<h1>录音重点背诵</h1>
+<p>先遮住答案口述，再核对关键词。点“没记住”加入错题本，掌握后自动移出。</p>
+<details><summary>录音范围与复习建议</summary>
+<p>按 19 点 05 分录音复核稿选题，时间为原录音位置。题目和答案据讲义整理，分组是复习建议。先背概念，再背做题规则。计算、接线和程序段请回讲义动笔练。</p>
+<p>21:51 点名 8253 方式 2、3 最容易考。23:26 模拟量不考。23:39 起明确 51 单片机占 15 分，不考单片机编程。25:00 提到最小系统，是否要求画图听不清。</p></details>
+<p id="stats"></p><progress id="bar"></progress>
+<div class="row" id="tabs"></div>
+<div class="row"><select id="chapter" aria-label="章节"><option value="">全部章节</option></select><input type="search" id="query" placeholder="搜索题目或答案" aria-label="搜索题目或答案"><button id="shuffle">随机打乱</button></div>
+<article id="card">
+<div class="row"><small id="meta" style="flex:1"></small><button id="star"></button></div>
+<h2 id="question"></h2>
+<button class="primary" id="show">查看答案</button>
+<div id="solution" hidden><div id="answer"></div>
+<div class="row"><button id="miss">没记住</button><button class="primary" id="ok">已掌握 ✓</button></div></div>
+<div class="row"><button id="prev">上一题</button><button id="next">下一题</button><a id="source" style="margin-left:auto">对照讲义 ↗</a></div>
+</article>
+<p id="empty" hidden>当前没有符合条件的题目，可切换分组或清空搜索。</p>
+<details id="directory"><summary id="count"></summary><div id="list"></div></details>
+<small id="note">掌握情况和收藏保存在本浏览器。随机打乱后可点分组恢复顺序。</small>
+<script>
+const raw=`
+1|02:26|CF、ZF、SF 分别在哪一位？什么情况下置 1？|从最低位 D0 数。CF 在 D0，加法最高位有进位或减法有借位置 1。ZF 在 D6，结果为零置 1。SF 在 D7，取结果最高位。记住 0、6、7。
+2|03:08|8086 内部分哪两部分？如何分工？|EU 是执行单元，负责译码、运算和执行指令。BIU 是总线接口单元，形成物理地址、预取指令，并按 EU 请求读写存储器或 I/O 端口。
+2|03:33|EU 中有哪些寄存器？各有什么用途？|AX 累加，BX 基址，CX 计数，DX 数据或端口地址。SP 指向栈顶，BP 常用于访问栈中数据，SI、DI 分别作源、目的变址。FLAGS 保存状态和控制标志。
+2|03:33|BIU 中有哪些寄存器？取指用哪一对？|CS 代码段、DS 数据段、SS 堆栈段、ES 附加段。IP 是指令指针，取指用 CS:IP。物理地址由段值左移 4 位再加偏移量形成（取低 20 位）。
+2|03:59|EU 和 BIU 如何实现流水线？发生转移时怎么办？|BIU 在总线空闲、队列有空间时预取后续指令，EU 同时从队列取指执行。8086 队列 6 字节，8088 为 4 字节。转移生效后清空原队列，从新地址取指。
+2|03:59|最小模式和最大模式由谁产生总线控制信号？|最小模式由 CPU 直接给出主要控制信号，适合单处理器。最大模式由 CPU 输出状态信号，8288 总线控制器译码产生读写等命令，适合多处理器协作。
+2|04:37|三种总线的英文缩写和功能是什么？|AB 地址总线，指定存储单元或端口。DB 数据总线，双向传送数据。CB 控制总线，传送读写命令、时序和状态等信号。
+2|05:18|RD、MRD、MWR、IOR、IOW 属于哪类线？|都属控制总线。RD 为读，MRD／MWR 为存储器读／写，IOR／IOW 为端口读／写。其他控制信号如 ALE 地址锁存允许、READY 就绪。
+2|05:43|8086 和 8088 的地址线、数据线各有多少根？如何分离复用信号？|地址线均为 20 根，可寻址 1 MB。外部数据线分别为 16 根和 8 根。复用线先给地址，利用 ALE 控制锁存器保存地址，随后复用线传数据。
+3|10:28|标准 ASCII 有多少个编码？哪三个起点要背？|7 位，共 128 个。字符 '0' 为 30H，'A' 为 41H，'a' 为 61H。数字、大写、小写各自连续，同一字母小写比大写多 20H。
+3|11:32|汇编中 0 和 '0' 有什么区别？|0 是数值零，'0' 是字符，编码为 30H。'9' 是 39H。数字字符减去 30H 才得到对应数值。
+4|12:07|DB、DW、EQU 哪些分配空间？|DB 定义字节，每项 8 位，占 1 字节。DW 定义字，每项 16 位，占 2 字节。EQU 给常量等表达式命名，本身不分配存储单元。
+6|17:12|什么是接口电路？为什么需要它？|接口电路是 CPU 与外设之间交换信息的桥梁。一端接系统总线，一端接外设，协调速度、数据格式和时序差异，传送数据、状态和控制信息。
+6|18:21|四种基本 I/O 传送方式是什么？怎样区分？|无条件传送、查询传送、中断传送、DMA。依次记成直接传、CPU 反复问、设备就绪后通知 CPU、控制器直接搬数据。
+6|18:21|无条件、查询和中断方式中，CPU 如何知道外设已就绪？|无条件方式默认设备已就绪，直接读写。查询方式由 CPU 反复读取状态。中断方式由设备发出请求，CPU 响应后在服务程序中处理。
+6|18:21|DMA 的全称是什么？和中断传送有什么区别？|DMA 即直接存储器存取。CPU 先设置传送参数，DMA 控制器取得总线控制权，在外设与内存间直接传输。中断方式通常仍由 CPU 执行指令搬运数据。
+6|19:02|什么是中断？什么是中断源？|中断是 CPU 暂停当前程序，转去处理某个事件，结束后通常返回断点继续执行的过程。引起中断的事件或请求来源叫中断源，如外设请求、定时到或除法出错。
+6|19:02|中断处理的一般过程怎样口述？|提出请求 → 判优并响应 → 保存断点和必要现场 → 转入中断服务程序 → 恢复现场 → 中断返回。8086 响应时自动保存 FLAGS、CS、IP，服务程序另存用到的通用寄存器，最后用 IRET 返回。
+7|19:29|串行通信和并行通信的区别是什么？|串行在一条数据通道上按时间顺序逐位传送。并行用多条数据线同时传送多位。8255 是可编程并行接口。
+7|19:59|8255 有哪几个端口？方式 0、1、2 各是什么？|A、B、C 三个 8 位端口。方式 0 为基本输入输出，方式 1 为选通输入输出，方式 2 为双向选通传送。A 可用 0、1、2，B 可用 0、1。C 可分高低两组，也可提供联络信号。
+7|20:52|8253 内部有几个计数器？是否共用工作方式？|三个独立的 16 位计数器，编号 0、1、2。各有 CLK 时钟输入、GATE 门控输入、OUT 输出，可分别设置工作方式和初值。
+7|21:51|按编号背出 8253 的六种工作方式。|0 计数结束中断，1 硬件可重触发单稳，2 频率发生器，3 方波发生器，4 软件触发选通，5 硬件触发选通。重点比较 2 和 3。
+7|21:51|最容易考的方式 2 和 3，输出波形有何区别？|方式 2 每 N 个时钟输出一次宽度为一个时钟周期的低脉冲。方式 3 输出近似方波，N 为偶数时高低各半，奇数时高电平多一个时钟。两者输出频率均为输入时钟频率除以 N。
+8|25:00|51 单片机最小系统需要哪些基本连接？|芯片外要保证供电与接地、时钟、复位和程序存储器选择。典型 51 接 VCC、GND，XTAL1／XTAL2 接晶振电路，RST 高电平复位，使用片内程序存储器时 EA 接高电平。
+8|25:17|51 单片机与典型 8086 微机系统有什么区别？|51 把 CPU、存储器和多种接口集成在一片芯片中。典型 8086 系统以 CPU 为核心，外接存储器、并行接口、定时器等芯片组成系统。
+8|25:17|51 片内哪四类模块要会列举？|并行 I/O、串行接口、中断系统、定时器／计数器。可分别联想到按键、串口通信、响应突发事件和定时。
+8|25:52|51 的并口和串口分别怎样使用？|经典 51 有 P0～P3 四个 8 位并口，可读按键或控制 LED。串口通过 RXD 接收、TXD 发送串行数据，可与其他设备通信。
+8|25:52|51 的中断、定时和计数各有什么用？|中断让 CPU 及时处理外部请求或片内事件。定时器对内部时钟节拍计数，用来产生时间间隔。计数器对外部脉冲计数，用来统计事件次数。
+@1|01:55|原码、反码、补码的转换规则是什么？|正数三码相同。负数原码最高位为 1，其余位写绝对值。符号位不动，数值位取反得反码，再加 1 得补码。n 位补码范围为 −2ⁿ⁻¹ 到 2ⁿ⁻¹−1，最小负数没有同位宽原码。
+@3|06:46|如何读双操作数指令？常见传送和算术指令做什么？|Intel 格式通常左目的、右源。MOV 复制源，LEA 取有效地址，ADD 加，SUB 减，ADC 加上进位，SBB 再减借位。CMP 按减法设置标志，不回写结果。
+@3|08:33|读短程序时，常见逻辑和转移指令怎么记？|AND 与、OR 或、XOR 异或、NOT 取反。TEST 按位与但只改标志。JZ 在 ZF 为 1 时跳，JNZ 在 ZF 为 0 时跳。LOOP 先将 CX 减 1，非零则跳。
+@3|07:12|立即、寄存器、直接、寄存器间接寻址如何辨认？|以源操作数为例，5 是立即数，BX 是寄存器，[1234H] 是直接寻址，[BX] 是寄存器间接寻址。MOV AX,[BX] 的目的操作数 AX 仍是寄存器寻址。
+@3|07:53|怎样区分寄存器相对、基址变址、相对基址变址？|[BX+4] 为寄存器相对，[BX+SI] 为基址变址，[BP+DI+4] 为相对基址变址。基址选 BX 或 BP，变址选 SI 或 DI。含 BP 默认用 SS，其他普通数据访问默认用 DS。
+@4|13:00|画变量分布图时如何推下一个偏移地址？|无额外对齐时，按定义顺序累加实际字节数，EQU 不推进偏移。8086 低字节在低地址，例如 DW 1234H 依地址递增写 34H、12H。
+@5|15:55|存储芯片的地址线、数据线、片选线如何分工？|规格为 2ⁿ×m 位的芯片有 n 根片内地址线、m 根数据线。低位地址选片内单元，高位地址常经译码产生片选，读写控制线决定传送方向。注意图中低有效标记。
+@5|16:34|位扩展和字扩展分别怎么接？|位扩展增加位宽，各片共用地址和片选，分接不同数据位。字扩展增加单元数，各组共用数据线和片内地址线，用高位译码分别选组。总片数为每组片数乘组数。
+@7|19:59|8255 方式控制字从 D7 到 D0 怎么背？|D7=1。D6、D5 选 A 组方式（00、01、1x 对应 0、1、2），D4 管 A，D3 管 C 高四位。D2 选 B 组方式，D1 管 B，D0 管 C 低四位。普通方向位 1 输入、0 输出。
+@7|20:32|8255 如何选择端口并完成初始化和读写？|芯片 A1A0 为 00、01、10、11 时分别选 A、B、C、控制口。先向控制口写控制字，再从数据口 IN 或向数据口 OUT。实际端口地址按接线确定。
+@7|22:31|8253 控制字的四段如何划分？|从高到低记 2、2、3、1。D7～D6 选计数器 00／01／10，D5～D4 选读写格式，D3～D1 选方式（2 为 010，3 为 011），D0 为 0 用二进制，为 1 用 BCD。
+@7|23:09|8253 初始化先写什么？初值的字节顺序如何确定？|先向控制口写控制字，再向所选计数器端口写初值。读写格式 01 只写低字节，10 只写高字节，11 先低后高，00 是锁存命令。方式 2、3 的 N 由输入频率除以目标频率确定。
+`
+const $=id=>document.getElementById(id)
+const chapters=['','数与标志','8086 结构与总线','指令与 ASCII','伪指令','存储器','I/O 与中断','接口芯片','51 单片机']
+chapters.forEach((s,i)=>{if(i)$('chapter').add(new Option(s,i))})
+const cards=raw.trim().split('\n').map(line=>{
+ const [c,t,q,a]=line.trim().replace(/^@/,'').split('|')
+ return {c,t,q,a,rule:line.startsWith('@')}
+})
+const key='micro-homework-recite-v1'
+let db={},mode=0,deck=[],pos=0
+try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const state=x=>db[x.q]||{}
+function save(x,change){
+ db[x.q]={...state(x),...change}
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{$('note').textContent='浏览器未能保存记录，本次练习仍可继续。'}
+}
+const modes=['全部','概念背诵','做题规则','未掌握','错题本','收藏夹']
+function match(x,i){
+ const s=state(x)
+ return [true,!x.rule,x.rule,!s.ok,s.ok===false,s.star][i]
+}
+function filter(random=false){
+ deck=cards.filter(x=>match(x,mode)&&(!$('chapter').value||x.c===$('chapter').value)&&(x.q+x.a).toLowerCase().includes($('query').value.trim().toLowerCase()))
+ if(random)for(let i=deck.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1))
+ ;[deck[i],deck[j]]=[deck[j],deck[i]]
+ }
+ pos=0;render()
+}
+function button(parent,label,action){
+ const b=document.createElement('button');b.textContent=label;b.onclick=action;$(parent).append(b);return b
+}
+function render(){
+ const n=cards.filter(x=>state(x).ok).length
+ $('stats').textContent='总进度　已掌握 '+n+' / '+cards.length+'　·　待复习 '+(cards.length-n)
+ $('bar').max=cards.length;$('bar').value=n
+ $('tabs').replaceChildren()
+ modes.forEach((m,i)=>button('tabs',m+' '+cards.filter(x=>match(x,i)).length,()=>{mode=i;filter()}).classList.toggle('active',mode===i))
+ $('card').hidden=!deck.length;$('empty').hidden=!!deck.length
+ $('count').textContent='题目目录 · '+deck.length+' 题'
+ $('list').replaceChildren()
+ deck.forEach((x,i)=>button('list',(state(x).ok?'✓ ':state(x).ok===false?'↻ ':'')+(i+1)+'. '+x.q,()=>{pos=i;$('directory').open=false;render();$('card').scrollIntoView()}))
+ const x=deck[pos];if(!x)return
+ $('meta').textContent=(pos+1)+' / '+deck.length+'　'+(x.rule?'规则 · ':'')+chapters[x.c]+' · 录音 '+x.t+(state(x).ok?' · 已掌握':state(x).ok===false?' · 错题':'')
+ $('question').textContent=x.q;$('answer').textContent=x.a
+ $('star').textContent=state(x).star?'★ 已收藏':'☆ 收藏'
+ $('solution').hidden=true;$('show').hidden=false
+ $('source').href='index.html#scope-'+(x.c==='8'?'mcu-basics':'micro-'+x.c)
+}
+function grade(ok){
+ const x=deck[pos];save(x,{ok})
+ if(!match(x,mode))deck.splice(pos,1)
+ else pos++
+ if(pos>=deck.length)pos=0
+ render()
+}
+$('star').onclick=()=>{
+ const x=deck[pos],open=!$('solution').hidden
+ save(x,{star:!state(x).star})
+ if(mode===5){deck.splice(pos,1);if(pos>=deck.length)pos=0}
+ render();if(open&&mode!==5)$('show').click()
+}
+$('show').onclick=()=>{$('solution').hidden=false;$('show').hidden=true}
+$('ok').onclick=()=>grade(true);$('miss').onclick=()=>grade(false)
+$('next').onclick=()=>{pos=(pos+1)%deck.length;render()}
+$('prev').onclick=()=>{pos=(pos+deck.length-1)%deck.length;render()}
+$('chapter').onchange=()=>filter();$('query').oninput=()=>filter();$('shuffle').onclick=()=>filter(true)
+filter()
+</script>
+</body>
+</html>
